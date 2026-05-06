@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Home — EventsBooking{% endblock %}
+{% block content %}
+<div class="topbar">
+  <div>
+    <h2>🎟️ Welcome to EventsBooking</h2>
+    <p>Manage events, seats and bookings from one place</p>
+  </div>
+  <a href="{{ url_for('add_event') }}" class="btn-primary-g"><i class="fas fa-plus"></i> Add Event</a>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px">
+  {% for event in events %}
+  <div class="card-glass" style="transition:all .3s" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
+      <div>
+        <h5 style="font-weight:800;font-size:1.1rem;color:#a78bfa">{{ event.event_name }}</h5>
+        <p style="font-size:.8rem;color:rgba(255,255,255,.45);margin-top:3px"><i class="fas fa-map-marker-alt me-1"></i>{{ event.venue }}</p>
+      </div>
+      <span style="background:rgba(6,182,212,.15);border:1px solid rgba(6,182,212,.3);border-radius:8px;padding:4px 10px;font-size:.75rem;color:#67e8f9;font-weight:600">
+        <i class="fas fa-calendar me-1"></i>{{ event.event_date }}
+      </span>
+    </div>
+    <div style="display:flex;gap:10px;margin-bottom:16px">
+      <div style="flex:1;background:rgba(255,255,255,.05);border-radius:8px;padding:10px;text-align:center">
+        <div style="font-size:1.4rem;font-weight:800;color:#34d399">{{ event.total_seats }}</div>
+        <div style="font-size:.72rem;color:rgba(255,255,255,.4)">Total Seats</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <a href="{{ url_for('seats', eid=event.event_id) }}" class="btn-primary-g" style="flex:1;justify-content:center"><i class="fas fa-chair"></i> View Seats</a>
+      <a href="{{ url_for('book') }}?event={{ event.event_id }}" class="btn-warning-g"><i class="fas fa-ticket-alt"></i> Book</a>
+    </div>
+  </div>
+  {% else %}
+  <div class="card-glass" style="text-align:center;padding:50px;grid-column:1/-1">
+    <div style="font-size:3rem;margin-bottom:16px">🎪</div>
+    <p style="color:rgba(255,255,255,.4);font-size:1.1rem">No events yet.</p>
+    <a href="{{ url_for('add_event') }}" class="btn-primary-g" style="margin-top:16px;display:inline-flex"><i class="fas fa-plus"></i> Create First Event</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

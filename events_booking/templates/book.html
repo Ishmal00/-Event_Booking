@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Book a Seat{% endblock %}
+{% block content %}
+<div class="topbar">
+  <div><h2>🎟️ Book a Seat</h2><p>Select event and available seat</p></div>
+</div>
+<div style="max-width:560px">
+  <div class="card-glass">
+    <form method="POST" id="bookForm">
+      <div style="margin-bottom:18px">
+        <label class="lbl">Your Name</label>
+        <input type="text" name="user_name" class="form-control-dark" placeholder="Enter your full name" required>
+      </div>
+      <div style="margin-bottom:18px">
+        <label class="lbl">Select Event</label>
+        <select name="event_id" id="eventSelect" class="form-control-dark" required onchange="loadSeats(this.value)">
+          <option value="">-- Choose an Event --</option>
+          {% for e in events %}
+          <option value="{{ e.event_id }}" {% if request.args.get('event')==e.event_id|string %}selected{% endif %}>
+            {{ e.event_name }} — {{ e.event_date }} @ {{ e.venue }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div style="margin-bottom:24px">
+        <label class="lbl">Select Seat</label>
+        <select name="seat_id" id="seatSelect" class="form-control-dark" required>
+          <option value="">-- Select event first --</option>
+        </select>
+        <p id="seatHint" style="font-size:.75rem;color:rgba(255,255,255,.35);margin-top:6px">Only available seats are shown</p>
+      </div>
+      <button type="submit" class="btn-primary-g" style="width:100%;justify-content:center;padding:14px"><i class="fas fa-check-circle"></i> Confirm Booking</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const preselect = "{{ request.args.get('event','') }}";
+if(preselect) { document.getElementById("eventSelect").value = preselect; loadSeats(preselect); }
+
+async function loadSeats(eventId){
+  const sel = document.getElementById("seatSelect");
+  sel.innerHTML = '<option value="">Loading...</option>';
+  if(!eventId){ sel.innerHTML='<option value="">-- Select event first --</option>'; return; }
+  const res = await fetch(`/api/seats/${eventId}`);
+  const seats = await res.json();
+  const avail = seats.filter(s => s.status === "Available");
+  if(avail.length === 0){
+    sel.innerHTML = '<option value="">No available seats</option>';
+  } else {
+    sel.innerHTML = '<option value="">-- Choose a seat --</option>' +
+      avail.map(s => `<option value="${s.seat_id}">${s.seat_number}</option>`).join("");
+  }
+}
+</script>
+{% endblock %}

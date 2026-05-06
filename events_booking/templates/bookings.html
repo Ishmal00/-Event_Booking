@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}All Bookings{% endblock %}
+{% block content %}
+<div class="topbar">
+  <div><h2>📋 All Bookings</h2><p>{{ bookings|length }} booking(s) in the system</p></div>
+  <a href="{{ url_for('book') }}" class="btn-primary-g"><i class="fas fa-plus"></i> New Booking</a>
+</div>
+<div class="card-glass">
+  {% if bookings %}
+  <table class="table-dark-custom">
+    <thead><tr><th>#ID</th><th>User</th><th>Event</th><th>Venue</th><th>Date</th><th>Seat</th><th>Booked At</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for b in bookings %}
+      <tr>
+        <td style="color:rgba(255,255,255,.3)">{{ b.booking_id }}</td>
+        <td><strong>{{ b.user_name }}</strong></td>
+        <td style="color:#a78bfa">{{ b.event_name }}</td>
+        <td style="color:rgba(255,255,255,.5);font-size:.82rem">{{ b.venue }}</td>
+        <td style="color:#67e8f9;font-size:.82rem">{{ b.event_date }}</td>
+        <td><span class="badge-booked">{{ b.seat_number }}</span></td>
+        <td style="color:rgba(255,255,255,.4);font-size:.78rem">{{ b.booking_time }}</td>
+        <td>
+          <form method="POST" action="{{ url_for('cancel_booking', bid=b.booking_id) }}" onsubmit="return confirm('Cancel this booking?')">
+            <button type="submit" class="btn-danger-g"><i class="fas fa-times"></i> Cancel</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div style="text-align:center;padding:50px">
+    <div style="font-size:3rem;margin-bottom:12px">🎟️</div>
+    <p style="color:rgba(255,255,255,.4)">No bookings yet.</p>
+    <a href="{{ url_for('book') }}" class="btn-primary-g" style="margin-top:14px;display:inline-flex"><i class="fas fa-plus"></i> Make First Booking</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

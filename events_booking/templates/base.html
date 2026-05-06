@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}EventsBooking{% endblock %}</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+  :root{--primary:#7c3aed;--secondary:#06b6d4}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:linear-gradient(135deg,#0f0a1e 0%,#1a0f2e 50%,#0d1117 100%);min-height:100vh;font-family:'Segoe UI',sans-serif;color:#e2e8f0}
+  .sidebar{width:240px;min-height:100vh;background:rgba(124,58,237,0.08);border-right:1px solid rgba(124,58,237,0.2);position:fixed;top:0;left:0;z-index:100;display:flex;flex-direction:column}
+  .sidebar-brand{padding:24px 20px;border-bottom:1px solid rgba(255,255,255,0.08)}
+  .sidebar-brand h4{font-weight:800;font-size:1.2rem;background:linear-gradient(to right,#7c3aed,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .sidebar-brand p{font-size:.72rem;color:rgba(255,255,255,.4);margin-top:3px}
+  .nav-item-sb{display:flex;align-items:center;gap:12px;padding:12px 20px;color:rgba(255,255,255,.65);text-decoration:none;font-size:.9rem;font-weight:500;transition:all .2s;border-left:3px solid transparent}
+  .nav-item-sb:hover,.nav-item-sb.active{background:rgba(124,58,237,.2);color:#a78bfa;border-left-color:#7c3aed}
+  .nav-item-sb i{width:18px;text-align:center}
+  .main-content{margin-left:240px;padding:30px;min-height:100vh}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;flex-wrap:wrap;gap:12px}
+  .topbar h2{font-size:1.6rem;font-weight:800}
+  .topbar p{color:rgba(255,255,255,.45);font-size:.85rem;margin-top:2px}
+  .card-glass{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px}
+  .stat-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:22px;text-align:center;transition:all .3s}
+  .stat-card:hover{transform:translateY(-4px);background:rgba(124,58,237,.15)}
+  .stat-value{font-size:2.4rem;font-weight:900;line-height:1}
+  .stat-label{font-size:.78rem;color:rgba(255,255,255,.45);margin-top:6px;letter-spacing:.5px}
+  .btn-primary-g{background:linear-gradient(135deg,#7c3aed,#06b6d4);border:none;border-radius:10px;padding:10px 22px;color:#fff;font-weight:600;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:.9rem}
+  .btn-primary-g:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(124,58,237,.4);color:#fff}
+  .btn-danger-g{background:linear-gradient(135deg,#ef4444,#dc2626);border:none;border-radius:8px;padding:7px 14px;color:#fff;font-weight:600;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:.82rem}
+  .btn-danger-g:hover{transform:translateY(-1px);box-shadow:0 5px 15px rgba(239,68,68,.4);color:#fff}
+  .btn-warning-g{background:linear-gradient(135deg,#f59e0b,#d97706);border:none;border-radius:8px;padding:7px 14px;color:#fff;font-weight:600;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:.82rem}
+  .btn-warning-g:hover{color:#fff;transform:translateY(-1px)}
+  .table-dark-custom{width:100%;border-collapse:separate;border-spacing:0 6px}
+  .table-dark-custom thead th{color:rgba(255,255,255,.4);font-size:.73rem;letter-spacing:1px;text-transform:uppercase;padding:8px 16px;border:none;font-weight:600}
+  .table-dark-custom tbody tr{background:rgba(255,255,255,0.04);transition:all .2s}
+  .table-dark-custom tbody tr:hover{background:rgba(124,58,237,.12)}
+  .table-dark-custom tbody td{padding:13px 16px;border:none;vertical-align:middle;font-size:.88rem}
+  .table-dark-custom tbody tr td:first-child{border-radius:10px 0 0 10px}
+  .table-dark-custom tbody tr td:last-child{border-radius:0 10px 10px 0}
+  .badge-available{background:rgba(16,185,129,.18);color:#34d399;border:1px solid rgba(16,185,129,.3);border-radius:6px;padding:3px 10px;font-size:.76rem;font-weight:600}
+  .badge-booked{background:rgba(239,68,68,.18);color:#f87171;border:1px solid rgba(239,68,68,.3);border-radius:6px;padding:3px 10px;font-size:.76rem;font-weight:600}
+  .form-control-dark{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:10px;color:#e2e8f0;padding:12px 16px;font-size:.95rem;width:100%;transition:all .3s}
+  .form-control-dark:focus{outline:none;border-color:#7c3aed;background:rgba(255,255,255,0.1);box-shadow:0 0 0 3px rgba(124,58,237,.2);color:#e2e8f0}
+  .form-control-dark option{background:#1a0f2e;color:#e2e8f0}
+  label.lbl{font-size:.78rem;color:rgba(255,255,255,.5);letter-spacing:.5px;text-transform:uppercase;font-weight:600;margin-bottom:6px;display:block}
+  .seat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px;margin-top:16px}
+  .seat-btn{border-radius:10px;padding:12px 6px;text-align:center;font-size:.78rem;font-weight:700;border:2px solid transparent;cursor:pointer;transition:all .25s}
+  .seat-available{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.4);color:#34d399}
+  .seat-available:hover{background:rgba(16,185,129,.28);transform:translateY(-2px)}
+  .seat-booked{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.3);color:#f87171;cursor:not-allowed;opacity:.65}
+  @media(max-width:768px){.sidebar{display:none}.main-content{margin-left:0;padding:16px}}
+</style>
+</head>
+<body>
+<div class="sidebar">
+  <div class="sidebar-brand">
+    <h4>🎟️ EventsBooking</h4>
+    <p>Management System</p>
+  </div>
+  <nav style="padding:12px 0;flex:1">
+    <a href="{{ url_for('index') }}" class="nav-item-sb {% if request.endpoint=='index' %}active{% endif %}"><i class="fas fa-home"></i> Home</a>
+    <a href="{{ url_for('dashboard') }}" class="nav-item-sb {% if request.endpoint=='dashboard' %}active{% endif %}"><i class="fas fa-chart-bar"></i> Dashboard</a>
+    <a href="{{ url_for('events') }}" class="nav-item-sb {% if request.endpoint in ['events','add_event'] %}active{% endif %}"><i class="fas fa-calendar-alt"></i> Events</a>
+    <a href="{{ url_for('book') }}" class="nav-item-sb {% if request.endpoint=='book' %}active{% endif %}"><i class="fas fa-ticket-alt"></i> Book a Seat</a>
+    <a href="{{ url_for('bookings') }}" class="nav-item-sb {% if request.endpoint=='bookings' %}active{% endif %}"><i class="fas fa-list-alt"></i> All Bookings</a>
+  </nav>
+  <div style="padding:14px 20px;border-top:1px solid rgba(255,255,255,.06)">
+    <p style="font-size:.7rem;color:rgba(255,255,255,.22)">EventsBookingdb · MySQL</p>
+  </div>
+</div>
+<div class="main-content">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}
+      <div class="alert alert-{{ 'success' if cat=='success' else 'warning' if cat=='warning' else 'danger' }} alert-dismissible fade show" style="border-radius:12px;font-size:.9rem" role="alert">
+        {{ msg }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

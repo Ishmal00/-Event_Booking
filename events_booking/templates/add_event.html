@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Add Event{% endblock %}
+{% block content %}
+<div class="topbar">
+  <div><h2>➕ Add New Event</h2><p>Fill in event details below</p></div>
+  <a href="{{ url_for('events') }}" class="btn-primary-g" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15)"><i class="fas fa-arrow-left"></i> Back</a>
+</div>
+<div style="max-width:560px">
+  <div class="card-glass">
+    <form method="POST">
+      <div style="margin-bottom:18px">
+        <label class="lbl">Event Name</label>
+        <input type="text" name="event_name" class="form-control-dark" placeholder="e.g. Music Concert" required>
+      </div>
+      <div style="margin-bottom:18px">
+        <label class="lbl">Event Date</label>
+        <input type="date" name="event_date" class="form-control-dark" required>
+      </div>
+      <div style="margin-bottom:18px">
+        <label class="lbl">Venue</label>
+        <input type="text" name="venue" class="form-control-dark" placeholder="e.g. Lahore Hall" required>
+      </div>
+      <div style="margin-bottom:24px">
+        <label class="lbl">Total Seats</label>
+        <input type="number" name="total_seats" class="form-control-dark" placeholder="e.g. 100" min="1" max="500" required>
+        <p style="font-size:.75rem;color:rgba(255,255,255,.35);margin-top:6px">Seats will be auto-generated (A1, A2 ... up to 500)</p>
+      </div>
+      <button type="submit" class="btn-primary-g" style="width:100%;justify-content:center;padding:14px"><i class="fas fa-check"></i> Create Event</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

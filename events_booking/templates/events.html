@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Events{% endblock %}
+{% block content %}
+<div class="topbar">
+  <div><h2>🎪 All Events</h2><p>Manage your events</p></div>
+  <a href="{{ url_for('add_event') }}" class="btn-primary-g"><i class="fas fa-plus"></i> Add Event</a>
+</div>
+<div class="card-glass">
+  {% if events %}
+  <table class="table-dark-custom">
+    <thead><tr><th>#</th><th>Event Name</th><th>Date</th><th>Venue</th><th>Seats</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for e in events %}
+      <tr>
+        <td style="color:rgba(255,255,255,.35)">{{ e.event_id }}</td>
+        <td><strong style="color:#a78bfa">{{ e.event_name }}</strong></td>
+        <td><span style="color:#67e8f9"><i class="fas fa-calendar me-1"></i>{{ e.event_date }}</span></td>
+        <td><i class="fas fa-map-marker-alt me-1" style="color:rgba(255,255,255,.35)"></i>{{ e.venue }}</td>
+        <td><span class="badge-available">{{ e.total_seats }} seats</span></td>
+        <td>
+          <div style="display:flex;gap:8px">
+            <a href="{{ url_for('seats', eid=e.event_id) }}" class="btn-primary-g" style="padding:6px 12px;font-size:.8rem"><i class="fas fa-chair"></i> Seats</a>
+            <form method="POST" action="{{ url_for('delete_event', eid=e.event_id) }}" onsubmit="return confirm('Delete this event and all its data?')">
+              <button type="submit" class="btn-danger-g"><i class="fas fa-trash"></i> Delete</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div style="text-align:center;padding:50px">
+    <div style="font-size:3rem;margin-bottom:12px">🎪</div>
+    <p style="color:rgba(255,255,255,.4)">No events found.</p>
+    <a href="{{ url_for('add_event') }}" class="btn-primary-g" style="margin-top:14px;display:inline-flex"><i class="fas fa-plus"></i> Create Event</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
